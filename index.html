@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanya D - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero-content .title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+            color: #f0f0f0;
+        }
+
+        .hero-content .location {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.7s;
+            color: #e0e0e0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            min-height: 100vh;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: #667eea;
+            display: block;
+            margin: 20px auto 0;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .skill-tag {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-image::before {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: #f0f0f0;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .company-tag {
+            background: #e8f2ff;
+            color: #1a73e8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-company {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-duration {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .skills-container {
+                gap: 0.5rem;
+            }
+
+            .skill-tag {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Lavanya D</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Lavanya D</h1>
+            <p class="title">Principal Software Engineer at Skillsoft</p>
+            <p class="location">📍 Hyderabad, Telangana, India</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <section id="about" class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Experience Lead Engineer with a demonstrated history of working in various domains in the industry. Skilled in Android native and hybrid application development, with expertise in React Native, IoT systems, and large-scale EdTech solutions.</p>
+                
+                <div class="skills-container">
+                    <span class="skill-tag">React Native</span>
+                    <span class="skill-tag">Android (Java / Kotlin)</span>
+                    <span class="skill-tag">System Design</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Mobile Architecture</span>
+                    <span class="skill-tag">CI/CD</span>
+                    <span class="skill-tag">Mentoring & Leadership</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-title">Principal Software Engineer</div>
+                    <div class="experience-company">Skillsoft</div>
+                    <div class="experience-duration">April 2022 - Present (3 years 11 months)</div>
+                    <div class="experience-description">
+                        Led end-to-end development of scalable React Native mobile applications for a global EdTech product (Percipio), owning architecture, feature delivery, and performance optimization. Drove engineering excellence through clean architecture, code reviews, mentoring, and implementation of AWS SNS-based push notifications.
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">Lead Engineer</div>
+                    <div class="experience-company">Vigocare</div>
+                    <div class="experience-duration">July 2019 - March 2022 (2 years 9 months)</div>
+                    <div class="experience-description">
+                        Spearheaded Android product development for IoT-based healthcare monitoring systems, integrating multiple medical devices using Bluetooth and hotspot-based communication. Designed and implemented GRPC-based real-time data pipelines, ensuring reliability, scalability, and regulatory compliance.
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">R&D Lead Engineer</div>
+                    <div class="experience-company">Nokia</div>
+                    <div class="experience-duration">January 2019 - July 2019 (7 months)</div>
+                    <div class="experience-description">
+                        Contributed to AI-driven video surveillance and analytics platforms, developing web-based dashboards to visualize NLP-powered insights. Integrated ExoPlayer for real-time video streaming and supported third-party integrations.
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-title">Senior Software Engineer</div>
+                    <div class="experience-company">Lear Corporation</div>
+                    <div class="experience-duration">March 2017 - January 2019 (1 year 11 months)</div>
+                    <div class="experience-description">
+                        Developed Android HMI applications for automotive safety systems, including V2X alerts and vehicle communication workflows. Built BLE-based integrations enabling proximity detection and real-time interaction between vehicles and mobile devices.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        📚
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">Skillsoft</span>
+                        <h3 class="project-title">Percipio Mobile App</h3>
+                        <p class="project-description">Global EdTech mobile application built with React Native, serving millions of users worldwide with scalable architecture and AWS SNS push notifications.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">AWS SNS</span>
+                            <span class="tech-tag">Clean Architecture</span>
+                            <span class="tech-tag">Performance Optimization</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        🏥
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">Vigocare</span>
+                        <h3 class="project-title">IoT Healthcare Monitoring System</h3>
+                        <p class="project-description">Android-based healthcare monitoring platform integrating multiple medical devices via Bluetooth with real-time GRPC data pipelines for regulatory compliance.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Android</span>
+                            <span class="tech-tag">IoT</span>
+                            <span class="tech-tag">Bluetooth</span>
+                            <span class="tech-tag">GRPC</span>
+                            <span class="tech-tag">Real-time Data</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        🎥
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">Nokia</span>
+                        <h3 class="project-title">AI Video Analytics Platform</h3>
+                        <p class="project-description">AI-driven video surveillance platform with NLP-powered insights, real-time streaming using ExoPlayer, and web-based analytics dashboards.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">AI/ML</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">ExoPlayer</span>
+                            <span class="tech-tag">Video Analytics</span>
+                            <span class="tech-tag">Web Dashboard</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        🚗
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">Lear Corporation</span>
+                        <h3 class="project-title">Automotive Safety HMI</h3>
+                        <p class="project-description">Android HMI applications for automotive safety systems with V2X communication, BLE proximity detection, and connected car solutions.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Android HMI</span>
+                            <span class="tech-tag">V2X Communication</span>
+                            <span class="tech-tag">BLE</span>
+                            <span class="tech-tag">Automotive</span>
+                            <span class="tech-tag">Safety Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        🏦
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">TCS</span>
+                        <h3 class="project-title">Enterprise Banking Platform</h3>
+                        <p class="project-description">Enterprise-scale banking web application for Axis Bank with bulk transaction processing, mandate uploads, and secure scalable architecture.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">J2EE</span>
+                            <span class="tech-tag">Banking Systems</span>
+                            <span class="tech-tag">Enterprise Scale</span>
+                            <span class="tech-tag">Security</span>
+                            <span class="tech-tag">Transaction Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        📱
+                    </div>
+                    <div class="project-content">
+                        <span class="company-tag">L&T Technology</span>
+                        <h3 class="project-title">IoT Control Solutions</h3>
+                        <p class="project-description">Multiple Android and hybrid mobile applications for automotive and IoT domains, including TPMS, Immobilizer systems, and smart appliance control via Wi-Fi and TCP/IP.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Android</span>
+                            <span class="tech-tag">Hybrid Apps</span>
+                            <span class="tech-tag">IoT Control</span>
+                            <span class="tech-tag">Wi-Fi</span>
+                            <span class="tech-tag">TCP/IP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <p>I'm always open to discussing new opportunities, innovative projects, and collaboration in mobile development and IoT solutions.</p>
+                    <div class="contact-info">
+                        <a href="mailto:lavanya2109@gmail.com" class="contact-item">
+                            📧 lavanya2109@gmail.com
+                        </a>
+                        <a href="https://www.linkedin.com/in/dlavanya" class="contact-item" target="_blank">
+                            💼 LinkedIn
+                        </a>
+                        <a href="tel:+91" class="contact-item">
+                            📱 Phone
+                        </a>
+                        <span class="contact-item">
+                            📍 Hyderabad, India
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lavanya D. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Add animation to experience timeline items
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.experience-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-50px)';
+            item.style.transition = 'all 0.6s ease';
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
